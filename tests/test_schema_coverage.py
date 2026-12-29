@@ -39,6 +39,22 @@ SERVED_SAMPLES: dict[str, dict] = {
     "omh:rr-interval:1.0": {
         "rr_interval": {"value": 850, "unit": "ms"},
     },
+    "omh:rr-interval:2.0": {
+        "rr_interval": {"value": 850, "unit": "ms"},
+        "effective_time_frame": {"date_time": "2026-05-31T08:00:00Z"},
+    },
+    "omh:heart-rate:2.0": {
+        "heart_rate": {"value": 60, "unit": "beats/min"},
+        "effective_time_frame": {"date_time": "2026-05-31T08:00:00Z"},
+    },
+    "omh:oxygen-saturation:2.0": {
+        "oxygen_saturation": {"value": 97, "unit": "%"},
+        "effective_time_frame": {"date_time": "2026-05-31T08:00:00Z"},
+    },
+    "omh:respiratory-rate:2.0": {
+        "respiratory_rate": {"value": 14, "unit": "breaths/min"},
+        "effective_time_frame": {"date_time": "2026-05-31T08:00:00Z"},
+    },
     "omh:physical-activity:1.2": {
         "activity_name": "walking",
         "effective_time_frame": {
@@ -78,12 +94,12 @@ SERVED_SAMPLES: dict[str, dict] = {
 
 SCHEMA_STATUS: frozenset[str] = frozenset({
     "omh_blood-glucose_4-0.json",
-    "omh_heart-rate_2-0.json",
-    "omh_oxygen-saturation_2-0.json",
+    "omh_heart-rate_3-0.json",
+    "omh_oxygen-saturation_3-0.json",
     "ieee_physical-activity_1-0.json",
     "ieee_sleep-episode_1-0.json",
     "ieee_total-sleep-time_1-0.json",
-    "omh_respiratory-rate_2-0.json",
+    "omh_respiratory-rate_3-0.json",
     "omh_body-weight_3-0.json",
     "omh_body-height_2-0.json",
     "ieee_time-in-bed_1-0.json",
@@ -99,6 +115,13 @@ SERVED_NO_CONVERTER: frozenset[str] = frozenset({
     "omh_forced-expiratory-volume-1-second_1-0.json",
     "omh_forced-vital-capacity_1-0.json",
     "omh_rr-interval_1-0.json",
+    "omh_rr-interval_2-0.json",
+    # The versions omh-shim emitted before 3.0.0 moved these to Open mHealth's
+    # IEEE-rebased 3.0 schemas. Kept loadable so data stored under the old ids
+    # can still be served and validated.
+    "omh_heart-rate_2-0.json",
+    "omh_oxygen-saturation_2-0.json",
+    "omh_respiratory-rate_2-0.json",
     "omh_physical-activity_1-2.json",
     "omh_sleep-episode_1-1.json",
     "omh_step-count_3-0.json",
@@ -366,3 +389,24 @@ def test_nested_utility_dir_is_not_registered_under_bare_filenames():
             resolver.lookup(name).contents
             != resolver.lookup("https://w3id.org/ieee/ieee-1752-schema/" + name).contents
         )
+
+
+@pytest.mark.parametrize("data_type", ["heart_rate", "oxygen_saturation", "respiratory_rate"])
+def test_bodies_moved_in_3_0_0_still_validate_under_the_previous_id(data_type):
+    """3.0.0 changed only the emitted schema id for these types, not the body.
+
+    A body the converter emits today must validate under both the new id and the
+    one it replaced, so a reader that still validates against the old id (or holds
+    data stored under it) is not broken by the move.
+    """
+    from omh_shim import convert
+
+    result = convert(
+        source="ow_normalized",
+        data_type=data_type,
+        sample={"timestamp": "2026-04-09T08:00:00Z", "type": data_type, "value": 72},
+    )
+    sid = result["header"]["schema_id"]
+    assert sid["version"] == "3.0"
+    for version in ("2.0", "3.0"):
+        _validate.validate_output(result["body"], f"omh:{sid['name']}:{version}")

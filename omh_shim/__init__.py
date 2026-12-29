@@ -26,13 +26,13 @@ _NAMESPACE_PRECEDENCE: tuple[str, ...] = ("ieee", "omh")
 omh-shim emits standard schemas only, and converts nothing it cannot name."""
 
 _SCHEMA_CANDIDATES: Mapping[str, tuple[str, ...]] = MappingProxyType({
-    "heart_rate": ("omh:heart-rate:2.0",),
+    "heart_rate": ("omh:heart-rate:3.0",),
     "sleep_duration": ("ieee:total-sleep-time:1.0",),
     "sleep_episode": ("ieee:sleep-episode:1.0",),
     "physical_activity": ("ieee:physical-activity:1.0",),
-    "oxygen_saturation": ("omh:oxygen-saturation:2.0",),
+    "oxygen_saturation": ("omh:oxygen-saturation:3.0",),
     "blood_glucose": ("omh:blood-glucose:4.0",),
-    "respiratory_rate": ("omh:respiratory-rate:2.0",),
+    "respiratory_rate": ("omh:respiratory-rate:3.0",),
     "body_weight": ("omh:body-weight:3.0",),
     "body_height": ("omh:body-height:2.0",),
     "time_in_bed": ("ieee:time-in-bed:1.0",),

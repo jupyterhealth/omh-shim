@@ -8,7 +8,7 @@ This document covers the **body** content of each converter. For the IEEE 1752.1
 
 ---
 
-## heart_rate → `omh:heart-rate:2.0`
+## heart_rate → `omh:heart-rate:3.0`
 
 **Oura endpoint:** `/v2/usercollection/heartrate` (per-moment samples)
 
@@ -127,7 +127,7 @@ Two Oura shapes convert through one function; a workout item also carries `day`,
 
 ---
 
-## oxygen_saturation → `omh:oxygen-saturation:2.0`
+## oxygen_saturation → `omh:oxygen-saturation:3.0`
 
 **Oura endpoint:** `/v2/usercollection/daily_spo2`
 
@@ -183,7 +183,7 @@ Two Oura shapes convert through one function; a workout item also carries `day`,
 
 ---
 
-## respiratory_rate → `omh:respiratory-rate:2.0`
+## respiratory_rate → `omh:respiratory-rate:3.0`
 
 **Oura endpoint:** `/v2/usercollection/sleep`
 

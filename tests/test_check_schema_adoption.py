@@ -136,14 +136,14 @@ def test_find_findings_empty_for_real_current_state():
 
 
 def test_find_findings_detects_adopt():
-    # heart_rate resolves to omh:heart-rate:2.0; IEEE publishing heart-rate-1.0 must flag ADOPT.
+    # heart_rate resolves to omh:heart-rate:3.0; IEEE publishing heart-rate-1.0 must flag ADOPT.
     index = {"heart-rate": {"1.0"}}
     findings = check_schema_adoption.find_findings(index, SCHEMA_IDS)
     assert len(findings) == 1
     finding = findings[0]
     assert finding.data_type == "heart_rate"
     assert finding.kind == "ADOPT"
-    assert finding.current == "omh:heart-rate:2.0"
+    assert finding.current == "omh:heart-rate:3.0"
     assert finding.versions == ("1.0",)
 
 
@@ -361,7 +361,7 @@ def test_main_returns_zero_with_findings_and_reports_them(monkeypatch):
     report = json.loads(buf.getvalue())
     assert report["findings"] == [
         {"data_type": "heart_rate", "measure": "heart-rate", "kind": "ADOPT",
-         "versions": ["1.0"], "current": "omh:heart-rate:2.0",
+         "versions": ["1.0"], "current": "omh:heart-rate:3.0",
          "superseded_by": "", "deprecation_date": ""},
     ]
     assert report["ieee"] == {"ran": True, "error": "", "ref": "1.0.2"}
@@ -384,13 +384,13 @@ def _deprecated(superseded_by, date="2022-12-01"):
 
 
 def test_find_deprecations_flags_a_resolved_schema():
-    # heart_rate resolves to omh:heart-rate:2.0, so a deprecation on it is actionable.
-    schemas = {"omh:heart-rate:2.0": _deprecated("https://w3id.org/ieee/ieee-1752-schema/heart-rate.json")}
+    # heart_rate resolves to omh:heart-rate:3.0, so a deprecation on it is actionable.
+    schemas = {"omh:heart-rate:3.0": _deprecated("https://w3id.org/ieee/ieee-1752-schema/heart-rate.json")}
     findings = check_schema_adoption.find_deprecations(schemas)
     assert len(findings) == 1
     finding = findings[0]
     assert finding.kind == "DEPRECATED"
-    assert finding.current == "omh:heart-rate:2.0"
+    assert finding.current == "omh:heart-rate:3.0"
     assert finding.data_type == "heart_rate"
     assert finding.superseded_by == "https://w3id.org/ieee/ieee-1752-schema/heart-rate.json"
     assert finding.deprecation_date == "2022-12-01"
@@ -558,10 +558,10 @@ def test_find_deprecations_flags_a_newer_version_of_the_same_measure():
     Matching the successor by measure name alone reads its own name back out of the
     deprecated schema and calls it ok forever.
     """
-    schemas = {"omh:rr-interval:1.0": _deprecated("omh:rr-interval:2.0")}
+    schemas = {"omh:blood-pressure:4.0": _deprecated("omh:blood-pressure:5.0")}
     findings = check_schema_adoption.find_deprecations(schemas)
-    assert [f.current for f in findings] == ["omh:rr-interval:1.0"]
-    assert findings[0].superseded_by == "omh:rr-interval:2.0"
+    assert [f.current for f in findings] == ["omh:blood-pressure:4.0"]
+    assert findings[0].superseded_by == "omh:blood-pressure:5.0"
 
 
 def test_find_deprecations_flags_when_the_only_vendored_successor_is_itself_deprecated():

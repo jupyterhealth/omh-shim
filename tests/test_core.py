@@ -237,7 +237,7 @@ def test_header_has_correct_schema_id_components():
                      sample={"timestamp": "2026-04-09T08:00:00Z",
                              "type": "heart_rate", "value": 72})
     sid = result["header"]["schema_id"]
-    assert sid == {"namespace": "omh", "name": "heart-rate", "version": "2.0"}
+    assert sid == {"namespace": "omh", "name": "heart-rate", "version": "3.0"}
 
 
 def test_header_has_uuid():
