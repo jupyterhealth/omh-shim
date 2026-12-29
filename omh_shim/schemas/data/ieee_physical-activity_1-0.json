@@ -35,12 +35,12 @@
             "description": "The name of the physical activity in which the person is engaged. This can be sedentary. It is recommended that the activity name be drawn from the latest CDC guidelines to facilitate mapping to standard energy expenditure values (METs) or other peer-reviewed source.",
             "references": [
                 {
-                    "description": "CDC guidelines on standard energy expenditure values (METs)",
-                    "url": "https://www.cdc.gov/nccdphp/dnpa/physical/pdf/pa_intensity_table_2_1.pdf"
+                    "description": "Compendium of Physical Activities",
+                    "url": "https://pacompendium.com/"
                 },
                 {
-                    "description": "2011 Compendium of Physical Activities",
-                    "url": "https://www.ncbi.nlm.nih.gov/pubmed/21681120"
+                    "description": "Youth Compendium of Physical Activities",
+                    "url": "https://www.nccor.org/tools-youthcompendium/"
                 },
                 {
                     "description": "The Physical Activity Ontology",

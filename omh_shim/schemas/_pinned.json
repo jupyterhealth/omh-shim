@@ -1,12 +1,12 @@
 {
   "omh": {
-    "ref": "836f58a26c74eb28926efac4c3caea17a435e44a",
-    "fetched": "2026-08-10",
+    "ref": "df386000a93a35c1d7f33a023f759e41202a7d3d",
+    "fetched": "2026-12-28",
     "source": "https://github.com/openmhealth/schemas"
   },
   "ieee": {
-    "ref": "1.0.2",
-    "fetched": "2026-05-24",
+    "ref": "1.0.3",
+    "fetched": "2026-12-28",
     "source": "https://opensource.ieee.org/omh/1752"
   }
 }
