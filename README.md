@@ -84,7 +84,7 @@ convert(
 # {
 #   "header": {
 #     "uuid": "...",
-#     "schema_id": {"namespace": "omh", "name": "heart-rate", "version": "2.0"},
+#     "schema_id": {"namespace": "omh", "name": "heart-rate", "version": "3.0"},
 #     "source_creation_date_time": "...",
 #     "modality": "sensed",
 #     "external_datasheets": [{"datasheet_type": "manufacturer", "datasheet_reference": "Oura Ring"}]

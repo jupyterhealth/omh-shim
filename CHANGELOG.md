@@ -18,7 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `omh:heart-rate:3.0`, `omh:oxygen-saturation:3.0` and `omh:respiratory-rate:3.0`, the
   versions Open mHealth rebuilt on the IEEE 1752 utility schemas (#36). Only
   `header.schema_id.version` changes. The body is unchanged and still validates under
-  the 2.0 id, which stays vendored and loadable. A consumer that keys on the exact
+  the 2.0 id, which stays vendored and loadable. The reverse does not hold for bodies
+  omh-shim did not write: 3.0 uses the IEEE time interval, which has no
+  `{date, part_of_day}` form, so do not relabel stored 2.0 data as 3.0. A consumer that keys on the exact
   schema id (a code lookup, a consent scope, a search filter) must handle the new id
   before upgrading.
 - Vendored schemas refreshed to Open mHealth `df38600` and IEEE 1752 `1.0.3`. No emitted

@@ -391,8 +391,18 @@ def test_nested_utility_dir_is_not_registered_under_bare_filenames():
         )
 
 
-@pytest.mark.parametrize("data_type", ["heart_rate", "oxygen_saturation", "respiratory_rate"])
-def test_bodies_moved_in_3_0_0_still_validate_under_the_previous_id(data_type):
+@pytest.mark.parametrize(
+    "data_type, extra",
+    [
+        ("heart_rate", {}),
+        ("oxygen_saturation", {}),
+        ("respiratory_rate", {}),
+        # Emits descriptive_statistic and temporal_relationship_to_sleep, which 3.0 resolves
+        # through the IEEE utility schemas where 2.0 used the Open mHealth ones.
+        ("heart_rate", {"type": "resting_heart_rate", "source": {"provider": "oura"}}),
+    ],
+)
+def test_bodies_moved_in_3_0_0_still_validate_under_the_previous_id(data_type, extra):
     """3.0.0 changed only the emitted schema id for these types, not the body.
 
     A body the converter emits today must validate under both the new id and the
@@ -404,8 +414,10 @@ def test_bodies_moved_in_3_0_0_still_validate_under_the_previous_id(data_type):
     result = convert(
         source="ow_normalized",
         data_type=data_type,
-        sample={"timestamp": "2026-04-09T08:00:00Z", "type": data_type, "value": 72},
+        sample={"timestamp": "2026-04-09T08:00:00Z", "type": data_type, "value": 72, **extra},
     )
+    if extra:
+        assert result["body"]["descriptive_statistic"] == "minimum"
     sid = result["header"]["schema_id"]
     assert sid["version"] == "3.0"
     for version in ("2.0", "3.0"):

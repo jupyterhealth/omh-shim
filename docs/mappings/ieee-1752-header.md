@@ -18,9 +18,9 @@ The header conforms to the IEEE 1752.1 `header-1.0.json` schema.
 | Field | Required | Value | Notes |
 |---|---|---|---|
 | `uuid` | yes | RFC 4122 UUID4 | Generated fresh per `convert()` call |
-| `schema_id.namespace` | yes | `"ieee"` or `"omh"` | Parsed from the resolved schema id (e.g. `ieee:total-sleep-time:1.0`, `omh:heart-rate:2.0`) |
+| `schema_id.namespace` | yes | `"ieee"` or `"omh"` | Parsed from the resolved schema id (e.g. `ieee:total-sleep-time:1.0`, `omh:heart-rate:3.0`) |
 | `schema_id.name` | yes | e.g. `"heart-rate"` | |
-| `schema_id.version` | yes | e.g. `"2.0"` | |
+| `schema_id.version` | yes | e.g. `"3.0"` | |
 | `source_creation_date_time` | yes | ISO-8601 UTC | Timestamp at conversion time, not the measurement time |
 | `modality` | no | `"sensed"` | Always sensed — wearable device data |
 | `external_datasheets` | no | array of `{datasheet_type, datasheet_reference}` | Derived from the sample's source metadata; see below |
