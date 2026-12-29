@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Vendored schemas refreshed to Open mHealth `df38600` and IEEE 1752 `1.0.3`. No emitted
+  schema id and no converter output changes. `mass-unit-value-1.x`, which
+  `omh:body-weight:3.0` references, now resolves to upstream's `1.1` (draft-07, built on
+  IEEE `unit-value-1.0`); `ieee:physical-activity:1.0` gets updated reference links only.
+  The new Open mHealth major versions added upstream in the same range
+  (`heart-rate-3.0`, `oxygen-saturation-3.0`, `respiratory-rate-3.0`, `rr-interval-2.0`
+  and others) are not vendored here; adopting them is tracked in #36.
+
 ## [2.2.0] — 2026-11-11
 
 ### Changed
