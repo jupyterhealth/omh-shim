@@ -40,11 +40,13 @@ URLOPEN_TIMEOUT = 30  # seconds; a hung socket must not block until the job time
 TARGETS: list[tuple[str, str]] = [
     # (vendored filename, upstream path within schema/omh/)
     ("data/omh_heart-rate_2-0.json", "heart-rate-2.0.json"),
+    ("data/omh_heart-rate_3-0.json", "heart-rate-3.0.json"),
     ("data/omh_step-count_3-0.json", "step-count-3.0.json"),
     ("data/omh_sleep-duration_2-0.json", "sleep-duration-2.0.json"),
     ("data/omh_sleep-episode_1-1.json", "sleep-episode-1.1.json"),
     ("data/omh_physical-activity_1-2.json", "physical-activity-1.2.json"),
     ("data/omh_oxygen-saturation_2-0.json", "oxygen-saturation-2.0.json"),
+    ("data/omh_oxygen-saturation_3-0.json", "oxygen-saturation-3.0.json"),
     ("data/omh_blood-glucose_4-0.json", "blood-glucose-4.0.json"),
     # Clinical body schemas (some served-only, some with converters).
     ("data/omh_blood-pressure_4-0.json", "blood-pressure-4.0.json"),
@@ -54,7 +56,9 @@ TARGETS: list[tuple[str, str]] = [
     ("data/omh_forced-expiratory-volume-1-second_1-0.json", "forced-expiratory-volume-1-second-1.0.json"),
     ("data/omh_forced-vital-capacity_1-0.json", "forced-vital-capacity-1.0.json"),
     ("data/omh_respiratory-rate_2-0.json", "respiratory-rate-2.0.json"),
+    ("data/omh_respiratory-rate_3-0.json", "respiratory-rate-3.0.json"),
     ("data/omh_rr-interval_1-0.json", "rr-interval-1.0.json"),
+    ("data/omh_rr-interval_2-0.json", "rr-interval-2.0.json"),
 ]
 
 # OMH utility/sub-body schemas transitively required by the clinical bodies.

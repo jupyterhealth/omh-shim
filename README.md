@@ -84,7 +84,7 @@ convert(
 # {
 #   "header": {
 #     "uuid": "...",
-#     "schema_id": {"namespace": "omh", "name": "heart-rate", "version": "2.0"},
+#     "schema_id": {"namespace": "omh", "name": "heart-rate", "version": "3.0"},
 #     "source_creation_date_time": "...",
 #     "modality": "sensed",
 #     "external_datasheets": [{"datasheet_type": "manufacturer", "datasheet_reference": "Oura Ring"}]
@@ -129,7 +129,12 @@ omh-shim also vendors body schemas that have no `convert()` converter:
 
 - Clinical Open mHealth bodies — `omh:blood-pressure:4.0`,
   `omh:body-temperature:4.0`, `omh:forced-expiratory-volume-1-second:1.0`,
-  `omh:forced-vital-capacity:1.0`, `omh:rr-interval:1.0`.
+  `omh:forced-vital-capacity:1.0`, `omh:rr-interval:1.0`, `omh:rr-interval:2.0`.
+- `omh:heart-rate:2.0`, `omh:oxygen-saturation:2.0` and `omh:respiratory-rate:2.0` — the
+  versions omh-shim emitted before 3.0.0 moved those types to Open mHealth's 3.0 schemas.
+  Open mHealth has not deprecated them; they stay vendored so data stored under the old
+  ids can still be loaded and validated. A body emitted under a 3.0 id also validates
+  under its 2.0 id.
 - `omh:physical-activity:1.2`, `omh:sleep-episode:1.1`, `omh:step-count:3.0` and
   `omh:sleep-duration:2.0` — the Open mHealth bodies omh-shim emitted before
   2.0.0 moved them to IEEE. Open mHealth has deprecated all four, so none may be

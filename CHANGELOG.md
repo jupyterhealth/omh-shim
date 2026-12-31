@@ -7,15 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `omh:rr-interval:2.0` is vendored as a served schema alongside `1.0`. It makes
+  `effective_time_frame` required; `1.0` is unchanged.
+
 ### Changed
 
+- **Breaking:** `heart_rate`, `oxygen_saturation` and `respiratory_rate` now resolve to
+  `omh:heart-rate:3.0`, `omh:oxygen-saturation:3.0` and `omh:respiratory-rate:3.0`, the
+  versions Open mHealth rebuilt on the IEEE 1752 utility schemas (#36). Only
+  `header.schema_id.version` changes. The body is unchanged and still validates under
+  the 2.0 id, which stays vendored and loadable. The reverse does not hold for bodies
+  omh-shim did not write: 3.0 uses the IEEE time interval, which has no
+  `{date, part_of_day}` form, so do not relabel stored 2.0 data as 3.0. A consumer that keys on the exact
+  schema id (a code lookup, a consent scope, a search filter) must handle the new id
+  before upgrading.
 - Vendored schemas refreshed to Open mHealth `df38600` and IEEE 1752 `1.0.3`. No emitted
   schema id and no converter output changes. `mass-unit-value-1.x`, which
   `omh:body-weight:3.0` references, now resolves to upstream's `1.1` (draft-07, built on
   IEEE `unit-value-1.0`); `ieee:physical-activity:1.0` gets updated reference links only.
-  The new Open mHealth major versions added upstream in the same range
-  (`heart-rate-3.0`, `oxygen-saturation-3.0`, `respiratory-rate-3.0`, `rr-interval-2.0`
-  and others) are not vendored here; adopting them is tracked in #36.
 
 ## [2.2.0] — 2026-11-11
 

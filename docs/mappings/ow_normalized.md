@@ -9,7 +9,7 @@ This document covers the **body** content of each converter. For the IEEE 1752.1
 
 ---
 
-## heart_rate → `omh:heart-rate:2.0`
+## heart_rate → `omh:heart-rate:3.0`
 
 **OW shape:** `TimeSeriesSample` with `type=heart_rate`
 
@@ -197,7 +197,7 @@ Two OW shapes convert through one function, told apart by their keys.
 
 ---
 
-## respiratory_rate → `omh:respiratory-rate:2.0`
+## respiratory_rate → `omh:respiratory-rate:3.0`
 
 **OW shape:** `TimeSeriesSample` with `type=respiratory_rate` (Oura: per-night `average_breath`)
 
