@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] — 2026-12-31
+
 ### Added
 
 - `omh:rr-interval:2.0` is vendored as a served schema alongside `1.0`. It makes
